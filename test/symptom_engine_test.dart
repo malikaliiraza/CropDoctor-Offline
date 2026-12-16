@@ -1,0 +1,111 @@
+import 'package:cropdoctor_offline/core/models.dart';
+import 'package:cropdoctor_offline/features/symptom/symptom_engine.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('checkSymptoms', () {
+    test('white powder reads powdery mildew, medium severity', () {
+      final result = checkSymptoms(Crop.tomato, {Symptom.whitePowder});
+      expect(result.issueEn, contains('Powdery mildew'));
+      expect(result.severity, Severity.medium);
+      expect(result.stepsEn, isNotEmpty);
+      expect(result.stepsUr.length, result.stepsEn.length);
+    });
+
+    test('curled yellowing cotton reads cotton leaf curl, high', () {
+      final result = checkSymptoms(Crop.cotton, {
+        Symptom.curledLeaves,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('Cotton leaf curl'));
+      expect(result.severity, Severity.high);
+    });
+
+    test('same symptoms on wheat do not read cotton leaf curl', () {
+      final result = checkSymptoms(Crop.wheat, {
+        Symptom.curledLeaves,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, isNot(contains('Cotton')));
+    });
+
+    test('dark patches plus wilting on potato reads late blight, high', () {
+      final result = checkSymptoms(Crop.potato, {
+        Symptom.darkPatches,
+        Symptom.wilting,
+      });
+      expect(result.issueEn, contains('Late blight'));
+      expect(result.severity, Severity.high);
+    });
+
+    test('holes read insect feeding damage', () {
+      final result = checkSymptoms(Crop.maize, {Symptom.holesInsects});
+      expect(result.issueEn, contains('Insect'));
+    });
+
+    test('yellow leaves alone read nutrient shortage, low', () {
+      final result = checkSymptoms(Crop.wheat, {Symptom.yellowLeaves});
+      expect(result.issueEn, contains('Nutrient'));
+      expect(result.severity, Severity.low);
+    });
+
+    test('brown spots on wheat read rust / leaf spot', () {
+      final result = checkSymptoms(Crop.wheat, {Symptom.brownSpots});
+      expect(result.issueEn, contains('rust'));
+    });
+
+    test('brown spots plus yellow on tomato read leaf spot disease', () {
+      final result = checkSymptoms(Crop.tomato, {
+        Symptom.brownSpots,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('Leaf spot'));
+    });
+
+    test('wilting plus yellow reads root or water stress', () {
+      final result = checkSymptoms(Crop.rice, {
+        Symptom.wilting,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('Root or water'));
+    });
+
+    test('unmatched combination falls back honestly', () {
+      final result = checkSymptoms(Crop.maize, {Symptom.curledLeaves});
+      expect(result.issueEn, contains('General crop stress'));
+      expect(result.stepsEn.join(' '), contains('agriculture office'));
+    });
+
+    test('many symptoms escalate severity', () {
+      final result = checkSymptoms(Crop.wheat, {
+        Symptom.yellowLeaves,
+        Symptom.stuntedGrowth,
+        Symptom.wilting,
+        Symptom.curledLeaves,
+      });
+      // Base match is a low/medium rule; four symptoms must not stay low.
+      expect(result.severity, isNot(Severity.low));
+    });
+
+    test('every result has Urdu issue and steps', () {
+      for (final crop in Crop.values) {
+        for (final symptom in Symptom.values) {
+          final result = checkSymptoms(crop, {symptom});
+          expect(result.issueUr, isNotEmpty);
+          expect(result.stepsUr, isNotEmpty);
+        }
+      }
+    });
+
+    test('no rule prescribes a chemical brand or dose', () {
+      final banned = ['ml per', 'gram per', 'spray with ', 'dosage'];
+      for (final crop in Crop.values) {
+        final result = checkSymptoms(crop, Symptom.values.toSet());
+        final text = result.stepsEn.join(' ').toLowerCase();
+        for (final phrase in banned) {
+          expect(text, isNot(contains(phrase)), reason: '$crop: $phrase');
+        }
+      }
+    });
+  });
+}
