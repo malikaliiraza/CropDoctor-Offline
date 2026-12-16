@@ -1,0 +1,23 @@
+name: cropdoctor_offline
+description: "CropDoctor Offline — offline leaf colour check, symptom checker and mandi price diary for Pakistani farmers, in English and Urdu. Rule-based, no account, no internet needed."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  file_picker: ^10.3.0
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
