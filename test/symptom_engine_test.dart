@@ -70,6 +70,70 @@ void main() {
       expect(result.issueEn, contains('Root or water'));
     });
 
+    test('yellowing wilting sugarcane reads red rot check, high', () {
+      final result = checkSymptoms(Crop.sugarcane, {
+        Symptom.yellowLeaves,
+        Symptom.wilting,
+      });
+      expect(result.issueEn, contains('red rot'));
+      expect(result.severity, Severity.high);
+      expect(result.stepsUr.length, result.stepsEn.length);
+    });
+
+    test('holes plus stunting on sugarcane read borer damage', () {
+      final result = checkSymptoms(Crop.sugarcane, {
+        Symptom.holesInsects,
+        Symptom.stuntedGrowth,
+      });
+      expect(result.issueEn, contains('borer'));
+      expect(result.severity, Severity.medium);
+    });
+
+    test('dark patches plus stunting on sugarcane read smut check', () {
+      final result = checkSymptoms(Crop.sugarcane, {
+        Symptom.darkPatches,
+        Symptom.stuntedGrowth,
+      });
+      expect(result.issueEn, contains('smut'));
+      expect(result.severity, Severity.high);
+    });
+
+    test('brown spots plus yellow on onion read purple blotch', () {
+      final result = checkSymptoms(Crop.onion, {
+        Symptom.brownSpots,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('purple blotch'));
+      expect(result.stepsUr.length, result.stepsEn.length);
+    });
+
+    test('wilting yellowing onion reads basal rot check, high', () {
+      final result = checkSymptoms(Crop.onion, {
+        Symptom.wilting,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('basal rot'));
+      expect(result.severity, Severity.high);
+    });
+
+    test('curled stunted onion reads thrips, not a virus', () {
+      final result = checkSymptoms(Crop.onion, {
+        Symptom.curledLeaves,
+        Symptom.stuntedGrowth,
+      });
+      expect(result.issueEn, contains('thrips'));
+      expect(result.severity, Severity.medium);
+    });
+
+    test('sugarcane and onion labels round trip by name', () {
+      expect(Crop.fromName('sugarcane'), Crop.sugarcane);
+      expect(Crop.fromName('onion'), Crop.onion);
+      expect(Crop.sugarcane.label(true), 'گنا');
+      expect(Crop.onion.label(true), 'پیاز');
+      expect(Crop.sugarcane.label(false), 'Sugarcane');
+      expect(Crop.onion.label(false), 'Onion');
+    });
+
     test('unmatched combination falls back honestly', () {
       final result = checkSymptoms(Crop.maize, {Symptom.curledLeaves});
       expect(result.issueEn, contains('General crop stress'));
