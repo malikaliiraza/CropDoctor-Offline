@@ -12,6 +12,8 @@ enum Crop {
   maize('Maize', 'مکئی'),
   tomato('Tomato', 'ٹماٹر'),
   potato('Potato', 'آلو'),
+  sugarcane('Sugarcane', 'گنا'),
+  onion('Onion', 'پیاز'),
   other('Other', 'دیگر');
 
   const Crop(this.en, this.ur);
