@@ -81,6 +81,33 @@ void main() {
     expect(repository.loadHistory().length, 1);
   });
 
+  testWidgets('sugarcane and onion are offered and sugarcane flow works', (
+    tester,
+  ) async {
+    final repository = await pumpApp(tester);
+    await tester.tap(find.text('Symptom checker'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sugarcane'), findsOneWidget);
+    expect(find.text('Onion'), findsOneWidget);
+
+    await tester.tap(find.text('Sugarcane'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Yellow leaves'));
+    await tester.tap(find.text('Yellow leaves'));
+    await tester.ensureVisible(find.text('Wilting / drooping'));
+    await tester.tap(find.text('Wilting / drooping'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Check symptoms'));
+    await tester.tap(find.text('Check symptoms'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.textContaining('Sugarcane red rot'), 200);
+    expect(find.textContaining('Sugarcane red rot'), findsOneWidget);
+    expect(repository.loadHistory().first.crop?.name, 'sugarcane');
+    expect(repository.loadHistory().first.resultEn, contains('red rot'));
+  });
+
   testWidgets('symptom check with nothing ticked asks for a symptom', (
     tester,
   ) async {
