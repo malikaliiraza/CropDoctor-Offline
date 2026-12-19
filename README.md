@@ -4,10 +4,11 @@
 
 Built for fields where the signal is weak and the nearest agriculture office is a bus ride away. Everything runs on the device: a farmer can check a leaf, work through symptoms, and keep a record of mandi prices without spending a rupee on data.
 
-## What is real in v0.1.0
+## What is real in v0.2.0
 
 - **Leaf colour check** — pick a leaf photo (JPG/PNG) and the app measures its colours on-device: healthy green, yellowing, brown/dry and dark-spot ratios, a 0–100 leaf colour score, a plain-language reading (healthy / yellowing stress / brown-spot stress / dark-spot stress / unclear photo) and what to do next, in English and Urdu. Three built-in sample leaves (generated in code, clearly labelled) run through the same analyser so the flow works with no photo.
-- **Symptom checker** — choose a crop (wheat, cotton, rice, maize, tomato, potato), tick what you can see (yellow leaves, brown spots, white powder, wilting, curled leaves, holes/insects, stunted growth, dark patches), and a deterministic rule engine returns the likely issue, a Low/Medium/High severity, and first steps — cultural and organic measures first, with a standing caution about chemicals.
+- **Symptom checker** — choose a crop (wheat, cotton, rice, maize, tomato, potato, sugarcane, onion), tick what you can see (yellow leaves, brown spots, white powder, wilting, curled leaves, holes/insects, stunted growth, dark patches), and a deterministic rule engine returns the likely issue, a Low/Medium/High severity, and first steps — cultural and organic measures first, with a standing caution about chemicals.
+- **New in v0.2.0:** sugarcane and onion joined the symptom checker (eight crops in total) with their own English and Urdu rules: sugarcane red rot, borer and smut checks, and onion purple blotch, basal rot and thrips checks. Both crops also appear in the mandi price diary. Severity and the standing chemical caution work the same way, and no rule names a chemical brand or dose.
 - **Mandi price diary** — record prices you saw yourself (crop, market name, Rs. per 40 kg maund, date). Per crop you get the latest price, the change versus your previous entry, and — once you have at least 3 entries — a 7-day trend estimate from a straight-line regression over **your own entries only**. An optional, clearly labelled sample set can be loaded to try it and deleted afterwards.
 - **History** — every leaf and symptom check is saved on the device with its date, result and score/severity, and can be cleared at any time.
 - **English / Urdu** — full Urdu translation with right-to-left layout; the choice is remembered.
@@ -41,12 +42,12 @@ flutter build web      # production web build
 
 Requires Flutter 3.47 / Dart 3.13 (SDK constraint `^3.13.4`).
 
-## Roadmap (not in v0.1.0)
+## Roadmap (not in v0.2.0)
 
 - A trained on-device disease-recognition model, validated on Pakistani crop photos, clearly separated from the colour indication.
 - Urdu voice guidance for low-literacy users.
 - Optional live mandi prices from an official source, shown next to — never mixed with — the user's own diary.
-- More crops and region-specific symptom rules with agriculture-office review.
+- More region-specific symptom rules with agriculture-office review.
 
 ## License
 
