@@ -48,7 +48,7 @@ class S {
     'آپ کی پچھلی جانچیں، اسی فون پر محفوظ۔',
   );
   String get language => _t('Language', 'زبان');
-  String get versionLabel => _t('Version 0.2.0', 'ورژن 0.2.0');
+  String get versionLabel => _t('Version 0.3.0', 'ورژن 0.3.0');
 
   // Leaf check
   String get pickPhoto => _t('Pick a leaf photo', 'پتے کی تصویر منتخب کریں');
