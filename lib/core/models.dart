@@ -14,6 +14,8 @@ enum Crop {
   potato('Potato', 'آلو'),
   sugarcane('Sugarcane', 'گنا'),
   onion('Onion', 'پیاز'),
+  mustard('Mustard', 'سرسوں'),
+  gram('Gram', 'چنا'),
   other('Other', 'دیگر');
 
   const Crop(this.en, this.ur);
