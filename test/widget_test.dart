@@ -102,10 +102,40 @@ void main() {
     await tester.tap(find.text('Check symptoms'));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.textContaining('Sugarcane red rot'), 200);
+    await tester.scrollUntilVisible(
+      find.textContaining('Sugarcane red rot'),
+      200,
+    );
     expect(find.textContaining('Sugarcane red rot'), findsOneWidget);
     expect(repository.loadHistory().first.crop?.name, 'sugarcane');
     expect(repository.loadHistory().first.resultEn, contains('red rot'));
+  });
+
+  testWidgets('mustard and gram are offered and gram flow works', (
+    tester,
+  ) async {
+    final repository = await pumpApp(tester);
+    await tester.tap(find.text('Symptom checker'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mustard'), findsOneWidget);
+    expect(find.text('Gram'), findsOneWidget);
+
+    await tester.tap(find.text('Gram'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Yellow leaves'));
+    await tester.tap(find.text('Yellow leaves'));
+    await tester.ensureVisible(find.text('Wilting / drooping'));
+    await tester.tap(find.text('Wilting / drooping'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Check symptoms'));
+    await tester.tap(find.text('Check symptoms'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.textContaining('Gram wilt'), 200);
+    expect(find.textContaining('Gram wilt'), findsOneWidget);
+    expect(repository.loadHistory().first.crop?.name, 'gram');
+    expect(repository.loadHistory().first.resultEn, contains('Gram wilt'));
   });
 
   testWidgets('symptom check with nothing ticked asks for a symptom', (
