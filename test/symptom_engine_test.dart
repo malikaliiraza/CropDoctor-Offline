@@ -134,6 +134,65 @@ void main() {
       expect(Crop.onion.label(false), 'Onion');
     });
 
+    test('brown spots plus yellow on mustard read Alternaria blight', () {
+      final result = checkSymptoms(Crop.mustard, {
+        Symptom.brownSpots,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('Alternaria'));
+      expect(result.severity, Severity.medium);
+      expect(result.stepsUr.length, result.stepsEn.length);
+    });
+
+    test('white powder on mustard reads white rust, not mildew', () {
+      final result = checkSymptoms(Crop.mustard, {Symptom.whitePowder});
+      expect(result.issueEn, contains('white rust'));
+      expect(result.severity, Severity.medium);
+    });
+
+    test('holes plus curled leaves on mustard read aphid feeding', () {
+      final result = checkSymptoms(Crop.mustard, {
+        Symptom.holesInsects,
+        Symptom.curledLeaves,
+      });
+      expect(result.issueEn, contains('aphid'));
+      expect(result.severity, Severity.medium);
+    });
+
+    test('wilting yellowing gram reads wilt check, high', () {
+      final result = checkSymptoms(Crop.gram, {
+        Symptom.wilting,
+        Symptom.yellowLeaves,
+      });
+      expect(result.issueEn, contains('Gram wilt'));
+      expect(result.severity, Severity.high);
+      expect(result.stepsUr.length, result.stepsEn.length);
+    });
+
+    test('brown spots plus dark patches on gram read Ascochyta', () {
+      final result = checkSymptoms(Crop.gram, {
+        Symptom.brownSpots,
+        Symptom.darkPatches,
+      });
+      expect(result.issueEn, contains('Ascochyta'));
+      expect(result.severity, Severity.high);
+    });
+
+    test('holes on gram read pod borer, not generic insect damage', () {
+      final result = checkSymptoms(Crop.gram, {Symptom.holesInsects});
+      expect(result.issueEn, contains('pod borer'));
+      expect(result.severity, Severity.medium);
+    });
+
+    test('mustard and gram labels round trip by name', () {
+      expect(Crop.fromName('mustard'), Crop.mustard);
+      expect(Crop.fromName('gram'), Crop.gram);
+      expect(Crop.mustard.label(true), 'سرسوں');
+      expect(Crop.gram.label(true), 'چنا');
+      expect(Crop.mustard.label(false), 'Mustard');
+      expect(Crop.gram.label(false), 'Gram');
+    });
+
     test('unmatched combination falls back honestly', () {
       final result = checkSymptoms(Crop.maize, {Symptom.curledLeaves});
       expect(result.issueEn, contains('General crop stress'));
