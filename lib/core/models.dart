@@ -163,3 +163,76 @@ class HistoryRecord {
     );
   }
 }
+
+
+/// Kinds of field work a farmer can record in the field log.
+enum ActivityType {
+  sowing('Sowing', 'بوائی'),
+  watering('Watering', 'پانی لگانا'),
+  fertilizer('Fertilizer', 'کھاد'),
+  spray('Spray', 'اسپرے'),
+  weeding('Weeding', 'جڑی بوٹی صاف کرنا'),
+  harvest('Harvest', 'کٹائی'),
+  other('Other work', 'دیگر کام');
+
+  const ActivityType(this.en, this.ur);
+
+  final String en;
+  final String ur;
+
+  String label(bool urdu) => urdu ? ur : en;
+
+  static ActivityType fromName(String? name) {
+    for (final type in ActivityType.values) {
+      if (type.name == name) return type;
+    }
+    return ActivityType.other;
+  }
+}
+
+/// One piece of field work the farmer recorded themselves, for example
+/// watering wheat on a date, with what it cost.
+///
+/// The app records only what the user types. It does not recommend when
+/// to water, feed or spray, and it never names a product or dose.
+class FieldActivity {
+  const FieldActivity({
+    required this.id,
+    required this.crop,
+    required this.type,
+    required this.date,
+    this.costRs = 0,
+    this.note = '',
+  });
+
+  final String id;
+  final Crop crop;
+  final ActivityType type;
+  final DateTime date;
+
+  /// What the work cost, in rupees. Zero when the user leaves it blank.
+  final double costRs;
+
+  /// Optional free-text note, exactly as typed.
+  final String note;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'crop': crop.name,
+    'type': type.name,
+    'date': date.toIso8601String(),
+    'cost': costRs,
+    'note': note,
+  };
+
+  factory FieldActivity.fromJson(Map<String, Object?> json) {
+    return FieldActivity(
+      id: json['id'] as String? ?? '',
+      crop: Crop.fromName(json['crop'] as String?),
+      type: ActivityType.fromName(json['type'] as String?),
+      date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
+      costRs: (json['cost'] as num?)?.toDouble() ?? 0,
+      note: json['note'] as String? ?? '',
+    );
+  }
+}
