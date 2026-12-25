@@ -15,6 +15,7 @@ class AppRepository {
 
   static const _mandiKey = 'mandi_entries_v1';
   static const _historyKey = 'history_v1';
+  static const _fieldKey = 'field_activities_v1';
   static const _urduKey = 'urdu_selected';
 
   static Future<AppRepository> open() async {
@@ -77,4 +78,26 @@ class AppRepository {
   }
 
   Future<void> clearHistory() => _prefs.remove(_historyKey);
+
+  // Field log ------------------------------------------------------------
+  List<FieldActivity> loadFieldActivities() {
+    final raw = _prefs.getString(_fieldKey);
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final decoded = jsonDecode(raw) as List<Object?>;
+      return [
+        for (final item in decoded)
+          FieldActivity.fromJson((item as Map).cast<String, Object?>()),
+      ];
+    } on FormatException {
+      return [];
+    }
+  }
+
+  Future<void> saveFieldActivities(List<FieldActivity> activities) {
+    return _prefs.setString(
+      _fieldKey,
+      jsonEncode([for (final a in activities) a.toJson()]),
+    );
+  }
 }
