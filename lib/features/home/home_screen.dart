@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/localization.dart';
 import '../../core/theme.dart';
 import '../../data/repository.dart';
+import '../field/field_log_screen.dart';
 import '../history/history_screen.dart';
 import '../leaf/leaf_check_screen.dart';
 import '../mandi/mandi_screen.dart';
@@ -129,6 +130,16 @@ class HomeScreen extends StatelessWidget {
               onTap: () => _open(
                 context,
                 MandiScreen(strings: s, repository: repository),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _FeatureCard(
+              icon: Icons.edit_note_outlined,
+              title: s.fieldLog,
+              subtitle: s.fieldLogSub,
+              onTap: () => _open(
+                context,
+                FieldLogScreen(strings: s, repository: repository),
               ),
             ),
             const SizedBox(height: 12),
