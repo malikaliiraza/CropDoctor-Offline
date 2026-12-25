@@ -42,13 +42,18 @@ class S {
     'Write down prices you saw; see the trend of your own entries.',
     'جو قیمتیں دیکھیں وہ لکھیں؛ اپنی اندراجات کا رجحان دیکھیں۔',
   );
+  String get fieldLog => _t('Field log', 'کھیت کا ریکارڈ');
+  String get fieldLogSub => _t(
+    'Record watering, fertilizer, spray and other field work with its cost.',
+    'پانی، کھاد، اسپرے اور دیگر کھیت کا کام اس کی لاگت کے ساتھ لکھیں۔',
+  );
   String get history => _t('History', 'تاریخچہ');
   String get historySub => _t(
     'Your past leaf and symptom checks, saved on this device.',
     'آپ کی پچھلی جانچیں، اسی فون پر محفوظ۔',
   );
   String get language => _t('Language', 'زبان');
-  String get versionLabel => _t('Version 0.3.0', 'ورژن 0.3.0');
+  String get versionLabel => _t('Version 0.4.0', 'ورژن 0.4.0');
 
   // Leaf check
   String get pickPhoto => _t('Pick a leaf photo', 'پتے کی تصویر منتخب کریں');
@@ -220,6 +225,47 @@ class S {
   String get delete => _t('Delete', 'حذف کریں');
   String get rs => _t('Rs.', 'روپے');
   String get perMaund => _t('per 40 kg maund', 'فی 40 کلو من');
+
+  // Field log
+  String get addActivity => _t('Record field work', 'کھیت کا کام لکھیں');
+  String get activityType => _t('Work done', 'کیا کام کیا');
+  String get costOptional =>
+      _t('Cost (Rs., optional)', 'لاگت (روپے، اختیاری)');
+  String get noteOptional => _t('Note (optional)', 'نوٹ (اختیاری)');
+  String get noteHint => _t(
+    'e.g. second watering, urea one bag',
+    'مثلاً دوسرا پانی، یوریا ایک بوری',
+  );
+  String get addActivityButton => _t('Save to field log', 'ریکارڈ میں محفوظ کریں');
+  String get costInvalid => _t(
+    'Cost must be a number of zero or more, or left blank.',
+    'لاگت صفر یا اس سے زیادہ عدد ہو، یا خالی چھوڑ دیں۔',
+  );
+  String get fieldEmpty => _t(
+    'No field work recorded yet. Write down watering, fertilizer, '
+        'spray or other work here and the app will keep the dates '
+        'and costs on this device.',
+    'ابھی کوئی کھیت کا کام درج نہیں۔ پانی، کھاد، اسپرے یا دیگر کام '
+        'یہاں لکھیں، ایپ تاریخیں اور لاگت اسی فون پر رکھے گی۔',
+  );
+  String get fieldSummary => _t('Your field log so far', 'آپ کا ریکارڈ اب تک');
+  String totalCostLabel(String amount) =>
+      _t('Total cost recorded: Rs. $amount', 'کل درج لاگت: $amount روپے');
+  String entriesCountLabel(int count) =>
+      _t('$count entries', '$count اندراجات');
+  String lastWateringLabel(int days) => days == 0
+      ? _t('Last watering: today', 'آخری پانی: آج')
+      : _t('Last watering: $days days ago', 'آخری پانی: $days دن پہلے');
+  String get noWateringYet =>
+      _t('No watering recorded yet.', 'ابھی پانی کا اندراج نہیں۔');
+  String costForCropLabel(String crop, String amount) =>
+      _t('$crop: Rs. $amount', '$crop: $amount روپے');
+  String get fieldLogNote => _t(
+    'This log only records what you did. It does not tell you when '
+        'to water, feed or spray.',
+    'یہ ریکارڈ صرف آپ کا کیا ہوا کام لکھتا ہے۔ یہ نہیں بتاتا کہ '
+        'پانی، کھاد یا اسپرے کب کریں۔',
+  );
 
   // History
   String get historyEmpty => _t(
